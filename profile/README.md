@@ -13,6 +13,7 @@
   <a href="https://crossly.net">Website</a> ·
   <a href="https://crossly.net/docs">Docs</a> ·
   <a href="https://crossly.net/guides">Guides</a> ·
+  <a href="https://github.com/crossly-dev/crossly-docs">Docs as Markdown</a> ·
   <a href="https://crossly.net/openapi/seller.json">OpenAPI (seller)</a> ·
   <a href="https://crossly.net/openapi/buyer.json">OpenAPI (buyer)</a> ·
   <a href="https://crossly.net/status">Status</a>
@@ -61,6 +62,7 @@ Generated from the published OpenAPI specs, with every operation typed. Each rep
 
 ### Tools
 
+- [**crossly-docs**](https://github.com/crossly-dev/crossly-docs): every Crossly guide and API docs page as Markdown, synced from crossly.net every six hours. Clone it, grep it, feed it to your AI tools.
 - [**crossly-postman**](https://github.com/crossly-dev/crossly-postman): Postman collections for both APIs, auth pre-wired.
 - [**crossly-releases**](https://github.com/crossly-dev/crossly-releases): desktop app installers and the browser extension.
 
