@@ -5,6 +5,14 @@
 <h3 align="center">List once. Sell everywhere.</h3>
 
 <p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly" height="28"></a><br>
+  <a href="https://www.npmjs.com/package/@crossly/sdk"><img src="https://img.shields.io/npm/v/@crossly/sdk?label=%40crossly%2Fsdk" alt="@crossly/sdk on npm" height="20"></a>
+  <a href="https://pypi.org/project/langchain-crossly/"><img src="https://img.shields.io/pypi/v/langchain-crossly?label=langchain-crossly" alt="langchain-crossly on PyPI" height="20"></a>
+  <a href="https://www.npmjs.com/package/create-crossly-app"><img src="https://img.shields.io/npm/v/create-crossly-app?label=create-crossly-app" alt="create-crossly-app on npm" height="20"></a>
+  <a href="https://github.com/crossly-dev/crossly-sdk/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-sdk" alt="License" height="20"></a>
+</p>
+
+<p align="center">
   Crossly is the crosslisting platform for resellers: crosspost to eBay, Poshmark, Mercari, Depop, Vinted, Whatnot, Grailed, Etsy, Shopify and more,
   auto-delist the moment something sells, and run the whole store from one inventory.
 </p>
@@ -21,7 +29,17 @@
 
 ---
 
-Two APIs, one account. The **seller API** runs a store: inventory, listings, crossposting, orders and automations. The **buyer API** is for shoppers: cart, orders, wishlists, offers and cashback. Every repo below is MIT-licensed unless it says otherwise.
+Two APIs, one account. The **seller API** runs a store: inventory, listings, crossposting, orders and automations. The **buyer API** is for shoppers: cart, orders, wishlists, offers and cashback. Every repo below is MIT-licensed unless it says otherwise. Published packages are listed on the org's [Packages](https://github.com/orgs/crossly-dev/packages) page.
+
+### Install
+
+```bash
+npm i @crossly/sdk              # TypeScript SDK (seller API)
+pip install langchain-crossly   # LangChain tools
+npx create-crossly-app          # starter apps
+```
+
+MCP server for any AI agent: `https://crossly.net/mcp` (OAuth sign-in). Guide: [crossly.net/docs/mcp-agent](https://crossly.net/docs/mcp-agent).
 
 ### Start here
 
@@ -51,16 +69,45 @@ Generated from the OpenAPI specs, released automatically when they change, with 
 [Elixir](https://github.com/crossly-dev/crossly-elixir) ·
 [TypeScript for Deno, Bun and Workers](https://github.com/crossly-dev/crossly-typescript-fetch)
 
-### AI agents and editors
+### AI agents and coding assistants
+
+The Crossly MCP servers (seller and buyer) are `crossly-mcp`, listed under Start here. Guide: [crossly.net/docs/mcp-agent](https://crossly.net/docs/mcp-agent).
 
 | Repo | What it is |
 |---|---|
-| [**crossly-mcp**](https://github.com/crossly-dev/crossly-mcp) | Model Context Protocol servers (seller and buyer). Guide: [crossly.net/docs/mcp-agent](https://crossly.net/docs/mcp-agent). |
+| [**crossly-claude-plugin**](https://github.com/crossly-dev/crossly-claude-plugin) | Claude Code plugin: crosspost, daily sales report, offers and stock fixes through the hosted MCP server. |
 | [**crossly-skills**](https://github.com/crossly-dev/crossly-skills) | Claude Code plugin marketplace of Agent Skills for building on Crossly. |
-| [**crossly-ai-rules**](https://github.com/crossly-dev/crossly-ai-rules) | AGENTS.md plus Cursor, Copilot, Windsurf, Cline, Gemini CLI, Zed and Aider rules for the Crossly API. |
+| [**crossly-cursor-plugin**](https://github.com/crossly-dev/crossly-cursor-plugin) | Crossly plugin for Cursor. |
+| [**crossly-opencode**](https://github.com/crossly-dev/crossly-opencode) | Crossly for OpenCode: hosted MCP server, skills and commands. |
 | [**crossly-gemini**](https://github.com/crossly-dev/crossly-gemini) | Crossly extension for Gemini CLI. |
 | [**crossly-kiro**](https://github.com/crossly-dev/crossly-kiro) | Crossly power for Kiro. |
-| [**crossly-vscode**](https://github.com/crossly-dev/crossly-vscode) | VS Code extension: automation recipe validation, hover docs, snippets. |
+| [**crossly-zed**](https://github.com/crossly-dev/crossly-zed) | The Crossly MCP server in Zed's Agent Panel. |
+| [**crossly-ai-rules**](https://github.com/crossly-dev/crossly-ai-rules) | AGENTS.md plus Cursor, Copilot, Windsurf, Cline, Gemini CLI, Zed and Aider rules for the Crossly API. |
+| [**crossly-hf-space**](https://github.com/crossly-dev/crossly-hf-space) | Hugging Face Space: a read-only Crossly MCP server built with Gradio. |
+
+### AI frameworks
+
+| Repo | What it is |
+|---|---|
+| [**langchain-crossly**](https://github.com/crossly-dev/langchain-crossly) | LangChain tools (Python). |
+| [**langchain-crossly-js**](https://github.com/crossly-dev/langchain-crossly-js) | LangChain.js tools (`@crossly/langchain`). |
+| [**llama-index-tools-crossly**](https://github.com/crossly-dev/llama-index-tools-crossly) | LlamaIndex tool spec. |
+| [**crewai-crossly**](https://github.com/crossly-dev/crewai-crossly) | CrewAI tools. |
+| [**crossly-ai-sdk**](https://github.com/crossly-dev/crossly-ai-sdk) | Vercel AI SDK tools. |
+| [**crossly-dify**](https://github.com/crossly-dev/crossly-dify) | Dify plugin. |
+
+### Editors and IDEs
+
+Check Crossly automation recipes and workflow files as you type: schema validation, did-you-mean fixes, hover docs and snippets. Guide: [crossly.net/docs/api-automation](https://crossly.net/docs/api-automation).
+
+| Repo | What it is |
+|---|---|
+| [**crossly-vscode**](https://github.com/crossly-dev/crossly-vscode) | VS Code extension. |
+| [**crossly-jetbrains**](https://github.com/crossly-dev/crossly-jetbrains) | IntelliJ IDEA, WebStorm, PyCharm and other JetBrains IDEs. |
+| [**crossly-visualstudio**](https://github.com/crossly-dev/crossly-visualstudio) | Visual Studio 2022 and 2026, plus the MCP server for Copilot. |
+| [**crossly-eclipse**](https://github.com/crossly-dev/crossly-eclipse) | Eclipse IDE plugin. |
+| [**crossly-sublime**](https://github.com/crossly-dev/crossly-sublime) | Sublime Text 4 package. |
+| [**crossly.nvim**](https://github.com/crossly-dev/crossly.nvim) | Neovim plugin. |
 | [**crossly-raycast**](https://github.com/crossly-dev/crossly-raycast) | Raycast extension: search, crosspost, track sales and answer offers. |
 
 ### Webhooks, testing and developer tools
@@ -73,6 +120,7 @@ Generated from the OpenAPI specs, released automatically when they change, with 
 | [**crossly-postman**](https://github.com/crossly-dev/crossly-postman) | Postman collections for both APIs, auth pre-wired. |
 | [**crossly-action**](https://github.com/crossly-dev/crossly-action) | GitHub Action: publish on merge, export nightly, check status. |
 | [**homebrew-tap**](https://github.com/crossly-dev/homebrew-tap) | Homebrew tap, Scoop bucket and winget manifests for single-binary CLIs. |
+| [**.github**](https://github.com/crossly-dev/.github) | Community health files and the Crossly badges for every repo. |
 
 ### Your storefront, anywhere
 
@@ -88,7 +136,7 @@ The embeddable storefront: your live inventory, with checkout on Crossly. Refere
 | [**crossly-wordpress**](https://github.com/crossly-dev/crossly-wordpress) | WordPress block and shortcodes. |
 | [**crossly-emdash**](https://github.com/crossly-dev/crossly-emdash) | EmDash plugin. |
 
-### No-code automation and spreadsheets
+### No-code automation, spreadsheets and apps
 
 | Repo | What it is |
 |---|---|
@@ -99,20 +147,24 @@ The embeddable storefront: your live inventory, with checkout on Crossly. Refere
 | [**crossly-activepieces**](https://github.com/crossly-dev/crossly-activepieces) | Activepieces piece. |
 | [**crossly-sheets**](https://github.com/crossly-dev/crossly-sheets) | Google Sheets add-on: pull, bulk-edit and push inventory. |
 | [**crossly-airtable**](https://github.com/crossly-dev/crossly-airtable) | Airtable extension. |
+| [**crossly-power-platform**](https://github.com/crossly-dev/crossly-power-platform) | Power Automate, Power Apps, Logic Apps and Copilot Studio connector. |
+| [**crossly-stripe-app**](https://github.com/crossly-dev/crossly-stripe-app) | Stripe app: record your Stripe sales in Crossly and delist everywhere else. |
 | [**crossly-recipes**](https://github.com/crossly-dev/crossly-recipes) | 44 ready-to-import automation recipes, validated against the live catalog. |
 | [**crossly-automations**](https://github.com/crossly-dev/crossly-automations) | Community automation recipes, per marketplace. Contributions welcome. |
 
-### Buyer API and apps
+### Buyer API, partners and the desktop app
 
 | Repo | What it is |
 |---|---|
 | [**crossly-buyer-tools**](https://github.com/crossly-dev/crossly-buyer-tools) | Restock and price monitors, auto-checkout, catalog sync and a deal scanner on the buyer API. |
 | [**crossly-releases**](https://github.com/crossly-dev/crossly-releases) | Desktop app installers and auto-update artifacts. Downloads: [crossly.net/downloads](https://crossly.net/downloads). |
+| [**crossly-connect-react-native**](https://github.com/crossly-dev/crossly-connect-react-native) · [**crossly-connect-flutter**](https://github.com/crossly-dev/crossly-connect-flutter) | Crossly Connect SDKs for partner apps ([crossly.net/partners](https://crossly.net/partners)). |
+| [**crossly-connect-android**](https://github.com/crossly-dev/crossly-connect-android) · [**crossly-connect-ios**](https://github.com/crossly-dev/crossly-connect-ios) | Crossly Connect SDKs for native partner apps. |
 
 <details>
 <summary>Archived repos</summary>
 
-- `crossly-buyer-sdk`, `crossly-buyer-cli`, `crossly-buyer-mcp`: moved into the `buyer/` folder of [crossly-sdk](https://github.com/crossly-dev/crossly-sdk/tree/main/buyer), [crossly-cli](https://github.com/crossly-dev/crossly-cli/tree/main/buyer) and [crossly-mcp](https://github.com/crossly-dev/crossly-mcp/tree/main/buyer). The npm package names are unchanged.
+- `crossly-buyer-sdk` and `crossly-buyer-cli` (archived) and `crossly-buyer-mcp` (removed): moved into the `buyer/` folder of [crossly-sdk](https://github.com/crossly-dev/crossly-sdk/tree/main/buyer), [crossly-cli](https://github.com/crossly-dev/crossly-cli/tree/main/buyer) and [crossly-mcp](https://github.com/crossly-dev/crossly-mcp/tree/main/buyer). The npm package names are unchanged.
 - `crossly-sdk-gen`: retired. Each language SDK now regenerates and releases from its own `crossly-<language>` repo.
 
 </details>
@@ -121,4 +173,14 @@ The embeddable storefront: your live inventory, with checkout on Crossly. Refere
 
 <p align="center">
   Found a bug? Open an issue in that repo (<a href="https://github.com/crossly-dev/.github/blob/main/CONTRIBUTING.md">contributing</a> · <a href="https://github.com/crossly-dev/.github/blob/main/SUPPORT.md">support</a> · <a href="https://github.com/crossly-dev/.github/blob/main/CODE_OF_CONDUCT.md">code of conduct</a>). Security issue? See our <a href="https://github.com/crossly-dev/.github/blob/main/SECURITY.md">security policy</a>.
+</p>
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
 </p>
