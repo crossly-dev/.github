@@ -1,0 +1,48 @@
+# Asks Software Heritage (softwareheritage.org, the public source-code archive) to archive every public,
+# non-fork repo of this org. Their "Save Code Now" API takes 10 requests an hour per IP without an account,
+# so the repos are split into small chunks and each chunk runs on its own runner.
+name: Software Heritage archive
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.repos.outputs.chunks }}
+    steps:
+      - id: repos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chunks=$(gh api --paginate "orgs/${{ github.repository_owner }}/repos?type=public&per_page=100" \
+            --jq '.[] | select(.fork | not) | select(.archived | not) | .html_url' \
+            | jq -R . | jq -sc '[range(0; length; 8) as $i | .[$i:$i + 8] | join(" ")]')
+          echo "chunks=$chunks" >> "$GITHUB_OUTPUT"
+
+  save:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        urls: ${{ fromJSON(needs.list.outputs.chunks) }}
+    steps:
+      - name: Request archival
+        run: |
+          failed=0
+          for url in ${{ matrix.urls }}; do
+            code=$(curl -s -m 60 -o out.json -w '%{http_code}' -X POST \
+              "https://archive.softwareheritage.org/api/1/origin/save/git/url/$url/")
+            echo "$code $url $(jq -r '.save_request_status // .reason // empty' out.json 2>/dev/null)"
+            [ "$code" = 200 ] || failed=1
+            sleep 2
+          done
+          exit $failed
